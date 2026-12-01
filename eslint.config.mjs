@@ -13,6 +13,11 @@ export default [
 		ignores: ['vitest.config.ts'],
 	},
 	{
+		rules: {
+			'eol-last': ['error', 'always'],
+		},
+	},
+	{
 		files: ['**/*.ts'],
 		languageOptions: {
 			parserOptions: {
