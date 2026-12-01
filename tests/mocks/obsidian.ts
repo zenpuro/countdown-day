@@ -39,7 +39,7 @@ export class Modal {
 	onClose(): void {}
 }
 
-/** Minimal base so FolderSuggest (settings-tab) can extend it at import time. *//** Minimal base so the note picker (event form) can extend it at import time. */
+/** Minimal base so the note picker (event form) can extend it at import time. */
 export class FuzzySuggestModal<T> extends Modal {
 	setPlaceholder(_text: string): void {}
 
@@ -54,6 +54,7 @@ export class FuzzySuggestModal<T> extends Modal {
 	onChooseItem(_item: T): void {}
 }
 
+/** Minimal base so FolderSuggest (settings-tab) can extend it at import time. */
 export class AbstractInputSuggest<T> {
 	constructor(
 		public app: App,

@@ -36,6 +36,7 @@ function openForm(editing: CountdownEvent) {
 		modal.contentEl.querySelector(selector) as T;
 
 	return {
+		modal,
 		submitted,
 		input: query<HTMLInputElement>('.countdown-form__name'),
 		preview: query<HTMLElement>('.countdown-form__name-preview'),
@@ -86,8 +87,8 @@ describe('EventFormModal birthday name preview', () => {
 		input.dispatchEvent(new Event('input'));
 
 		expect(form.preview.textContent).toBe('显示为：小红31岁生日');
-		// same element: the preview refreshed in place, focus was never lost
-		expect(form.input).toBe(input);
+		// same element still in the DOM: the preview refreshed in place, no re-render
+		expect(form.modal.contentEl.querySelector('.countdown-form__name')).toBe(input);
 	});
 
 	it('hides the preview when the birth date is still ahead this year', () => {
