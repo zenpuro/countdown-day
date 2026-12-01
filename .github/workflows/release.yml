@@ -26,6 +26,9 @@ jobs:
                   npm ci
                   npm run build
 
+            - name: Test
+              run: npm test
+
             - name: Check for optional styles
               id: styles
               run: |
