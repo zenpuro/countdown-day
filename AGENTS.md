@@ -24,4 +24,3 @@ Obsidian 倒数日 / 纪念日插件（支持公历与农历，含闰月）。�
 
 - 版本号需同步三处：`manifest.json` / `package.json` / `versions.json`
 - git tag 与 `manifest.json` 的 `version` 完全一致，**不带 `v` 前缀**
-- 临时产物写到仓库外的临时目录，任务结束后清理
