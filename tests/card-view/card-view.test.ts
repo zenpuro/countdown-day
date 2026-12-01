@@ -399,6 +399,95 @@ describe('createEventCardEl (row layout)', () => {
 	});
 });
 
+describe('createEventCardEl — birthday turning age', () => {
+	const birthday = (overrides: Partial<CountdownEvent>): CountdownEvent =>
+		ev({
+			type: 'birthday',
+			repeat: 'yearly',
+			...overrides,
+		});
+
+	it('zh: appends the age the next birthday turns', () => {
+		setLocale('zh');
+		// born 1995-06-01, next birthday 2026-06-01
+		const card = createEventCardEl(
+			birthday({ name: '小明', date: '1995-06-01' }),
+			{ today: TODAY },
+		);
+
+		expect(card.querySelector('.countdown-card__name')?.textContent).toBe('小明31岁生日');
+	});
+
+	it('en: appends the turning age in parentheses', () => {
+		setLocale('en');
+		// born 1960-03-14, next birthday 2026-03-14
+		const card = createEventCardEl(
+			birthday({ name: 'Mom', date: '1960-03-14' }),
+			{ today: TODAY },
+		);
+
+		expect(card.querySelector('.countdown-card__name')?.textContent).toBe(
+			'Mom (turning 66)',
+		);
+	});
+
+	it('lunar birthdays count lunar years', () => {
+		setLocale('zh');
+		// 八月十五 1995 → next occurrence is lunar 八月十五 2026 (2026-09-25)
+		const card = createEventCardEl(
+			birthday({ name: '小明', date: '1995-08-15', calendar: 'lunar' }),
+			{ today: TODAY },
+		);
+
+		expect(card.querySelector('.countdown-card__name')?.textContent).toBe('小明31岁生日');
+	});
+
+	it('on the birthday itself the age matches that day', () => {
+		setLocale('zh');
+		const card = createEventCardEl(
+			birthday({ name: '小明', date: '1990-10-16' }),
+			{ today: TODAY },
+		);
+
+		expect(card.querySelector('.countdown-card__name')?.textContent).toBe('小明35岁生日');
+	});
+
+	it('no suffix while the birth date is still ahead in the birth year', () => {
+		setLocale('zh');
+		const card = createEventCardEl(
+			birthday({ name: '小明', date: '2025-12-01' }),
+			{ today: TODAY },
+		);
+
+		expect(card.querySelector('.countdown-card__name')?.textContent).toBe('小明');
+	});
+
+	it('countdowns and anniversaries keep their plain name', () => {
+		setLocale('zh');
+		const countdown = createEventCardEl(
+			ev({ name: '旅行', date: '2025-12-01' }),
+			{ today: TODAY },
+		);
+		const anniversary = createEventCardEl(
+			ev({ name: '领证', type: 'anniversary', date: '1995-06-01' }),
+			{ today: TODAY },
+		);
+
+		expect(countdown.querySelector('.countdown-card__name')?.textContent).toBe('旅行');
+		expect(anniversary.querySelector('.countdown-card__name')?.textContent).toBe('领证');
+	});
+
+	it('an expired birthday (repeat none, past) shows the plain name', () => {
+		setLocale('zh');
+		const card = createEventCardEl(
+			birthday({ name: '小明', date: '1990-06-01', repeat: 'none' }),
+			{ today: TODAY },
+		);
+
+		expect(card.querySelector('.countdown-card__name')?.textContent).toBe('小明');
+	});
+});
+
 describe('createEventRowEl (swipe wrapper)', () => {
 	it('wraps the card with reveal actions 置顶/编辑/删除', () => {
 		setLocale('zh');

@@ -39,7 +39,21 @@ export class Modal {
 	onClose(): void {}
 }
 
-/** Minimal base so FolderSuggest (settings-tab) can extend it at import time. */
+/** Minimal base so FolderSuggest (settings-tab) can extend it at import time. *//** Minimal base so the note picker (event form) can extend it at import time. */
+export class FuzzySuggestModal<T> extends Modal {
+	setPlaceholder(_text: string): void {}
+
+	getItems(): T[] {
+		return [];
+	}
+
+	getItemText(_item: T): string {
+		return '';
+	}
+
+	onChooseItem(_item: T): void {}
+}
+
 export class AbstractInputSuggest<T> {
 	constructor(
 		public app: App,
@@ -60,6 +74,15 @@ export class AbstractInputSuggest<T> {
 }
 
 export class Plugin {}
+
+/** Captures the copy Obsidian would toast (reminder delivery tests read it). */
+export class Notice {
+	static readonly shown: Notice[] = [];
+
+	constructor(public message: string) {
+		Notice.shown.push(this);
+	}
+}
 
 export class TFile {
 	path = '';
@@ -93,7 +116,14 @@ export interface MockTextComponent {
 export const textComponents: MockTextComponent[] = [];
 
 export class Setting {
-	constructor(public containerEl: HTMLElement) {}
+	/** Real Obsidian appends settingEl (name/desc + controlEl) to the container. */
+	settingEl: HTMLElement = createDiv();
+	controlEl: HTMLElement = createDiv();
+
+	constructor(public containerEl: HTMLElement) {
+		this.settingEl.appendChild(this.controlEl);
+		this.containerEl.appendChild(this.settingEl);
+	}
 	setName(_name: string): this {
 		return this;
 	}

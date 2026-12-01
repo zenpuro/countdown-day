@@ -1,5 +1,5 @@
 import type { CountdownEvent } from '../event-store/event';
-import { cardOccurrence, countdownParts, countdownPrefix } from './countdown-text';
+import { cardOccurrence, countdownParts, countdownPrefix, eventDisplayName } from './countdown-text';
 import { eventDateLine } from './date-display';
 import { t } from '../settings-i18n/i18n';
 
@@ -232,7 +232,7 @@ export function createEventCardEl(
 
 	const name = createDiv();
 	name.className = 'countdown-card__name';
-	name.textContent = event.name;
+	name.textContent = eventDisplayName(event, occurrence.next);
 	nameRow.append(name);
 
 	if (event.pinned) {

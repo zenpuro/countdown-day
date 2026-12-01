@@ -1,5 +1,6 @@
 import { Notice, Platform } from 'obsidian';
 import type CountdownDayPlugin from '../main';
+import { eventDisplayName } from '../card-view/countdown-text';
 import {
 	dueNotifications,
 	reminderMessage,
@@ -63,7 +64,7 @@ export class ReminderService {
 
 	private deliver(notice: DueNotice): void {
 		const message = reminderMessage({
-			name: notice.event.name,
+			name: eventDisplayName(notice.event, notice.occurrence),
 			daysUntil: notice.daysUntil,
 			lunarDate:
 				notice.event.calendar === 'lunar' ? notice.event.date : undefined,

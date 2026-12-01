@@ -11,6 +11,7 @@ export const en = {
 	'card-view.prefix.past': 'Ago',
 	'card-view.unit.day': 'days',
 	'card-view.dateLine': '{date} ({lunar})',
+	'card-view.birthdaySuffix': ' (turning {n})',
 	'card-view.datePicker.month': '{m}/{y}',
 	'card-view.datePicker.weekdays': 'Su,Mo,Tu,We,Th,Fr,Sa',
 	'card-view.datePicker.today': 'Today',
@@ -30,6 +31,7 @@ export const en = {
 	'card-view.form.namePlaceholder.countdown': 'Countdown name',
 	'card-view.form.namePlaceholder.anniversary': 'Anniversary name',
 	'card-view.form.namePlaceholder.birthday': "Their name",
+	'card-view.form.namePreview': 'Shown as: {name}',
 	'card-view.form.type': 'Type',
 	// form-only: singular + shorter than the plural filter tabs, so the three
 	// segments fit beside the label in English (the row wraps as a fallback)

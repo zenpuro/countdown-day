@@ -25,6 +25,7 @@ import {
 } from './form-sheets';
 import { styleAsBottomSheet, removeNativeCloseButton, mountModalInTab } from './bottom-sheet';
 import { eventDateLine } from './date-display';
+import { eventDisplayName, occurrenceOf } from './countdown-text';
 import { lunarToSolar, solarToLunar } from '../date-engine/date-engine';
 
 /** Fuzzy file picker that stores the choice as a wikilink. */
@@ -211,10 +212,40 @@ export class EventFormModal extends Modal {
 			value: this.state.name,
 		});
 		input.placeholder = t(namePlaceholderKey(this.state.type) as never);
+		const preview = wrap.createDiv({ cls: 'countdown-form__name-preview' });
+		const syncPreview = (): void => {
+			const composed = this.previewName();
+			preview.hidden = composed === null;
+			preview.textContent =
+				composed === null ? '' : t('card-view.form.namePreview', { name: composed });
+		};
+		syncPreview();
 		input.addEventListener('input', () => {
 			this.state.name = input.value;
 			this.saveBtn?.toggleAttribute('disabled', input.value.trim() === '');
+			syncPreview();
 		});
+	}
+
+	/** Composed card label for the current name + date, or null when none is added. */
+	private previewName(): string | null {
+		if (this.state.type !== 'birthday' || this.state.name.trim() === '') return null;
+		const result = buildEventInput(this.state);
+		if (!result.ok) return null;
+		const probe: CountdownEvent = {
+			path: '',
+			name: this.state.name.trim(),
+			type: 'birthday',
+			date: result.input.date,
+			calendar: result.input.calendar,
+			leapMonth: result.input.leapMonth === true,
+			repeat: result.input.repeat,
+			...(result.input.repeatEvery !== undefined
+				? { repeatEvery: result.input.repeatEvery }
+				: {}),
+		};
+		const composed = eventDisplayName(probe, occurrenceOf(probe, new Date()).next);
+		return composed === probe.name ? null : composed;
 	}
 
 	private appendSegmented(

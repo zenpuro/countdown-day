@@ -936,6 +936,12 @@ body.is-mobile
   font-weight: var(--font-normal);
 }
 
+.countdown-form__name-preview {
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+  line-height: 1.4;
+}
+
 /* segmented controls: one pill track, the active segment filled with the accent */
 .countdown-form__segmented,
 .countdown-form__calendar-toggle {

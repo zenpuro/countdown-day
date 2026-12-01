@@ -1,4 +1,8 @@
-import { nextOccurrence, type OccurrenceResult } from '../date-engine/date-engine';
+import {
+	nextOccurrence,
+	solarToLunar,
+	type OccurrenceResult,
+} from '../date-engine/date-engine';
 import type { CountdownEvent } from '../event-store/event';
 import { t } from '../settings-i18n/i18n';
 
@@ -43,6 +47,19 @@ export function countdownParts(occurrence: OccurrenceResult): {
 	if (occurrence.daysUntil > 0) return { kind: 'future', days: occurrence.daysUntil };
 	if (occurrence.daysUntil === 0) return { kind: 'today', days: null };
 	return { kind: 'past', days: -occurrence.daysUntil };
+}
+
+/**
+ * Name shown for an event, with the age a birthday turns at its next
+ * occurrence appended. Derived on read (never stored) so it stays right as
+ * years pass; `event.date` holds the birth year in the event's own calendar.
+ */
+export function eventDisplayName(event: CountdownEvent, next: Date | null): string {
+	if (event.type !== 'birthday' || next === null) return event.name;
+	const nextYear =
+		event.calendar === 'lunar' ? solarToLunar(next).y : next.getFullYear();
+	const age = nextYear - Number(event.date.split('-')[0]);
+	return age >= 1 ? event.name + t('card-view.birthdaySuffix', { n: age }) : event.name;
 }
 
 /** Localized prefix word for a countdown kind. */
